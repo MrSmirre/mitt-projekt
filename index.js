@@ -2103,4 +2103,297 @@
 //     }
 // };
 
-const varifyCostumer = async(id)
+// const varifyCostumer = async(id)
+
+// const string = JSON.stringify({name: "Viktor", age: 28, live: "Eslöv"})
+// console.log(string);
+// const parserad = JSON.parse(string)
+// console.log(parserad);
+
+// console.log("1 starting up");
+// const data = JSON.stringify({ name: "broken json" });
+// console.log(data);
+// const data2 = JSON.parse(data)
+// console.log(data2);
+// console.log("This line will never log");
+
+// console.log("Hello world!");
+// console.log("{ name: 'Alice' }");
+
+// const userName = "Sarah";
+
+// // Typo in variable name:
+// console.log(userName);
+// // 🛑 ReferenceError: usrName is not defined
+
+// if (true) {
+//   let secretPin = 1234;
+//   console.log(secretPin); // 🛑 ReferenceError!
+// }
+
+// 1. Reading property of null/undefined
+// let user = null;
+// console.log(user);
+
+// 2. Calling a method on wrong data type
+// const count = "Hej";
+// console.log(count.toUpperCase());
+// console.log(count.toLowerCase());
+
+// 3. Reassigning a constant variable
+// let pi = 3.14;
+// console.log(pi);
+// pi = 3.1415; // Assignment to constant
+// console.log(pi);
+
+// const rawText = {name: "Viktor", year: 1997}
+
+// try {
+//     const data = JSON.stringify(rawText)
+//     console.log("Success: ", data);
+// } catch(error){
+//     console.error("Error type: " + error.name);
+//     console.error("Error number: " + error.message);
+// } finally{
+//     console.log("klar");
+
+// }
+
+// const rawText = '{"name": "Viktor", "year": "1997"}'
+
+// try{
+//     const data = JSON.parse(rawText)
+//     console.log("Success", data);
+// }catch(error){
+//     console.error("Error: " + error.name);
+//     console.error("Error: " + error.message);
+// }finally{
+//     console.log("Done");
+// }
+
+// const wallet = 10000
+// console.log(wallet);
+
+// const withdrawMoney = (balance, amount) => {
+//     let inHand = amount
+//     console.log("Du har ", inHand, " i näven");
+//     if(amount <= 0){
+//         throw new Error("amount must be over 0")
+//     }
+//     if(amount > balance){
+//         throw new Error("Insufficient funds")
+//     }
+//     return balance - amount
+
+// }
+
+// try{
+//     const data = withdrawMoney(500, 400)
+//     console.log("Du har nu kvar: ", data);
+// }catch(err){
+//     console.error("Bank alert", err.message);
+
+// }finally{
+//     console.log("Success");
+
+// }
+
+// const candyBag = 34
+
+// console.log("Godis kvar: " + candyBag);
+
+// const eatCandy = (candy, left) => {
+//     if(candy <= 0){
+//         throw new Error("Inget godis kvar! Köp nytt")
+//     }
+//     if(candy > left){
+//         throw new Error("Du kan inte ta mer än vad du har!")
+//     }
+//     return left - candy
+// }
+
+// try{
+//     const updatedCandybag = eatCandy(40, candyBag)
+//     console.log("Nu har du bara: ", updatedCandybag);
+// }catch(err){
+//     console.error("Fel ", err.message);
+// }finally{
+//     console.log("Success!");
+// }
+
+// const bankkonto = 2000
+
+// const withdraw = (balance, amount) => {
+//     if(typeof amount !== "number"){
+//         throw new Error("Du måste välja belopp")
+//     }
+//     if(amount <= 0){
+//         throw new Error("Du kan inte plocka ut 0kr")
+//     }
+//     if(amount > balance){
+//         throw new Error("Du kan inte ta ut mer än du har")
+//     }
+//     return balance - amount
+// }
+
+// try{
+//     const withdrawMoney = withdraw(bankkonto, )
+//     console.log(withdrawMoney);
+// } catch(err){
+//     console.error(err.message);
+// }finally{
+//     console.log("Färdig");
+
+// }
+
+// const welcomeMessage = "hej"
+
+// const greetUser = () => {
+//   console.log(welcomeMessage);
+// };
+
+// greetUser();
+
+// const parseUserData = (jsonString) => {
+//   // Write your try / catch / finally block here
+//   try{
+//     return JSON.parse(jsonString)
+//   }catch(err){
+//     console.error("Nu blev det fel", err.message);
+//     return null
+//   }finally{
+//     console.log(`Färdig`);
+//   }
+// };
+
+// // Test calls:
+// parseUserData('{"username": "alex99"}'); // Returns object
+// parseUserData('Invalid JSON'); // Returns null
+
+// const valkommen = (namn, titel = "Medlem") => {
+//     return `Välkommen ${titel} ${namn}`
+// }
+
+// const anvandare = valkommen("Leo")
+
+// console.log(anvandare);
+
+// const provPoang = [18, 22, 15, 28, 20];
+
+// const rakenaMedel = arr => {
+//     let sum = 0
+//     for(const p of arr){
+//         sum += p
+//     }
+//     return sum / arr.length
+// }
+
+// const medel = rakenaMedel(provPoang)
+
+// console.log(medel);
+
+const kunder = [
+  { namn: "Mia", arVip: true, kopSumma: 1200 },
+  { namn: "Sam", arVip: false, kopSumma: 450 },
+  { namn: "Robin", arVip: true, kopSumma: 688 },
+  { namn: "Robin", arVip: false, kopSumma: 132 },
+  { namn: "Robin", arVip: true, kopSumma: 532 },
+  { namn: "Robin", arVip: false, kopSumma: 213 },
+  { namn: "Robin", arVip: false, kopSumma: 790 },
+  { namn: "Robin", arVip: true, kopSumma: 324 },
+  { namn: "Robin", arVip: true, kopSumma: 550 },
+  { namn: "Robin", arVip: false, kopSumma: 40 },
+];
+
+// const getVipBonus = (kundArr) =>{
+//     const result = []
+//     for(let i = 0; i < kundArr.length; i++){
+//         if(kundArr[i].arVip === true){
+//             const rabatt = kundArr[i].kopSumma * 0.9
+//             result.push({namn: kundArr[i].namn, nyttPris: rabatt})
+//         }
+//     }
+//     return result
+// }
+
+// const bonus = getVipBonus(kunder)
+
+// console.log(bonus);
+
+// const getVipBonus = (kundArr) => {
+//     const result = []
+//     for(const kund of kundArr){
+//         if(kund.arVip){
+//             const rabatt = kund.kopSumma * 0.9
+//             result.push({namn: kund.namn, nyPris: rabatt})
+//         }
+//     }
+//     return result
+// }
+
+// const resultat = getVipBonus(kunder)
+
+// console.log(resultat);
+
+// const versaler = (str) => str.toUpperCase()
+// const citera = (str) => `"${str}"`
+
+// const formateraText = (text, callback) => callback(text)
+
+// const string = formateraText("hej", citera)
+// console.log(string);
+
+// const showProfile = async (userId) => {
+//     try{
+//     const user = await getUser(userId)
+//         const badges = await getBadges(user.name)
+//       console.log("Badges:", badges);
+//     }catch(error){
+//       console.error("Failed:", error.message);
+//     };
+//     return userId
+// };
+
+const verifyCustomer = (customerId) =>
+  new Promise((resolve, reject) => {
+    setTimeout(() => {
+      if (!customerId) return reject(new Error("Missing customer ID"));
+      resolve({ id: customerId, name: "Alex" });
+    }, 600);
+  });
+
+const checkStock = (items) =>
+  new Promise((resolve, reject) => {
+    setTimeout(() => {
+      const available = items.filter((item) => item.inStock);
+      if (available.length === 0)
+        return reject(new Error("All items out of stock"));
+      resolve(available);
+    }, 800);
+  });
+
+const processPayment = (total) =>
+  new Promise((resolve, reject) => {
+    setTimeout(() => {
+      if (total > 500) return reject(new Error("Insufficient funds"));
+      resolve({ receiptId: "REC-992", paid: total });
+    }, 500);
+  });
+
+const placeOrder = async (customerId, cartItems) => {
+  try {
+    const [customer, validItems] = await Promise.all([
+      verifyCustomer(customerId),
+      checkStock(cartItems),
+    ]);
+
+    const total = validItems.reduce((sum, item) => sum + item.price, 0);
+    const receipt = await processPayment(total);
+    return { customer: customer.name, receipt };
+  } catch (error) {
+    console.error("Order failed:", error.message);
+    return null;
+  } finally {
+    console.log("Order session closed");
+  }
+};
