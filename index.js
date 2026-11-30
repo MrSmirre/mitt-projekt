@@ -2292,18 +2292,18 @@
 
 // console.log(medel);
 
-const kunder = [
-  { namn: "Mia", arVip: true, kopSumma: 1200 },
-  { namn: "Sam", arVip: false, kopSumma: 450 },
-  { namn: "Robin", arVip: true, kopSumma: 688 },
-  { namn: "Robin", arVip: false, kopSumma: 132 },
-  { namn: "Robin", arVip: true, kopSumma: 532 },
-  { namn: "Robin", arVip: false, kopSumma: 213 },
-  { namn: "Robin", arVip: false, kopSumma: 790 },
-  { namn: "Robin", arVip: true, kopSumma: 324 },
-  { namn: "Robin", arVip: true, kopSumma: 550 },
-  { namn: "Robin", arVip: false, kopSumma: 40 },
-];
+// const kunder = [
+//   { namn: "Mia", arVip: true, kopSumma: 1200 },
+//   { namn: "Sam", arVip: false, kopSumma: 450 },
+//   { namn: "Robin", arVip: true, kopSumma: 688 },
+//   { namn: "Robin", arVip: false, kopSumma: 132 },
+//   { namn: "Robin", arVip: true, kopSumma: 532 },
+//   { namn: "Robin", arVip: false, kopSumma: 213 },
+//   { namn: "Robin", arVip: false, kopSumma: 790 },
+//   { namn: "Robin", arVip: true, kopSumma: 324 },
+//   { namn: "Robin", arVip: true, kopSumma: 550 },
+//   { namn: "Robin", arVip: false, kopSumma: 40 },
+// ];
 
 // const getVipBonus = (kundArr) =>{
 //     const result = []
@@ -2354,46 +2354,102 @@ const kunder = [
 //     return userId
 // };
 
-const verifyCustomer = (customerId) =>
-  new Promise((resolve, reject) => {
-    setTimeout(() => {
-      if (!customerId) return reject(new Error("Missing customer ID"));
-      resolve({ id: customerId, name: "Alex" });
-    }, 600);
-  });
+// const verifyCustomer = (customerId) =>
+//   new Promise((resolve, reject) => {
+//     setTimeout(() => {
+//       if (!customerId) return reject(new Error("Missing customer ID"));
+//       resolve({ id: customerId, name: "Alex" });
+//     }, 600);
+//   });
 
-const checkStock = (items) =>
-  new Promise((resolve, reject) => {
-    setTimeout(() => {
-      const available = items.filter((item) => item.inStock);
-      if (available.length === 0)
-        return reject(new Error("All items out of stock"));
-      resolve(available);
-    }, 800);
-  });
+// const checkStock = (items) =>
+//   new Promise((resolve, reject) => {
+//     setTimeout(() => {
+//       const available = items.filter((item) => item.inStock);
+//       if (available.length === 0)
+//         return reject(new Error("All items out of stock"));
+//       resolve(available);
+//     }, 800);
+//   });
 
-const processPayment = (total) =>
-  new Promise((resolve, reject) => {
-    setTimeout(() => {
-      if (total > 500) return reject(new Error("Insufficient funds"));
-      resolve({ receiptId: "REC-992", paid: total });
-    }, 500);
-  });
+// const processPayment = (total) =>
+//   new Promise((resolve, reject) => {
+//     setTimeout(() => {
+//       if (total > 500) return reject(new Error("Insufficient funds"));
+//       resolve({ receiptId: "REC-992", paid: total });
+//     }, 500);
+//   });
 
-const placeOrder = async (customerId, cartItems) => {
-  try {
-    const [customer, validItems] = await Promise.all([
-      verifyCustomer(customerId),
-      checkStock(cartItems),
-    ]);
+// const placeOrder = async (customerId, cartItems) => {
+//   try {
+//     const [customer, validItems] = await Promise.all([
+//       verifyCustomer(customerId),
+//       checkStock(cartItems),
+//     ]);
 
-    const total = validItems.reduce((sum, item) => sum + item.price, 0);
-    const receipt = await processPayment(total);
-    return { customer: customer.name, receipt };
-  } catch (error) {
-    console.error("Order failed:", error.message);
-    return null;
-  } finally {
-    console.log("Order session closed");
-  }
-};
+//     const total = validItems.reduce((sum, item) => sum + item.price, 0);
+//     const receipt = await processPayment(total);
+//     return { customer: customer.name, receipt };
+//   } catch (error) {
+//     console.error("Order failed:", error.message);
+//     return null;
+//   } finally {
+//     console.log("Order session closed");
+//   }
+// };
+
+// const fetchUser = async (endpoint) => {
+//   try {
+//     const response = await endpoint;
+//     if (!response.ok) {
+//       throw new Error("http Error");
+//     }
+//     const data = await response.json();
+//     return data;
+//   } catch (error) {
+//     console.error("Fetch failed", error.message);
+//     throw error;
+//   }
+// };
+
+// const createTask = async (taskdata) => {
+//   const response = await fetch("http://example.com", {
+//     method: "post",
+//     headers: {
+//       "Content-Type": "application/json",
+//       Accept: "application/json",
+//     },
+//     body: JSON.stringify(taskdata),
+//   });
+
+//   if (!response.ok) throw new Error("failed task");
+//   return await response.json();
+// };
+
+// https://jsonplaceholder.typicode.com/
+
+// fetch("https://jsonplaceholder.typicode.com/posts")
+// .then(response => response.json())
+// .then(data => console.log(data))
+
+// const fetchPost = async() => {
+//     try{
+//         const res = await fetch("https://jsonplaceholder.typicode.com/posts")
+        
+//         if(!res.ok){
+//             throw new Error("Fel")
+//         }
+//         console.log(res);
+//         const data = await res.json()
+
+//         console.log(data);
+        
+        
+//     }catch(err){
+//         console.log(err.message, "Här blev det fel");
+        
+//     }
+// }
+
+// const post = fetchPost()
+
