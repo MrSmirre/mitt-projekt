@@ -2435,7 +2435,7 @@
 // const fetchPost = async() => {
 //     try{
 //         const res = await fetch("https://jsonplaceholder.typicode.com/posts")
-        
+
 //         if(!res.ok){
 //             throw new Error("Fel")
 //         }
@@ -2443,13 +2443,319 @@
 //         const data = await res.json()
 
 //         console.log(data);
-        
-        
+
 //     }catch(err){
 //         console.log(err.message, "Här blev det fel");
-        
+
 //     }
 // }
 
 // const post = fetchPost()
+
+// const waether = "Sol"
+
+// switch(waether){
+//     case "Regn":
+//         console.log("ta på dig jacka");
+//         break;
+//     case "Sol":
+//         console.log("Solglasögon");
+//         break;
+//     default:
+//         console.log("KOlla väderappen igen");
+// }
+
+// for(let i = 5; i >= 1; i--){
+//     if(i === 3){
+//         console.log("Halvvägs kvar! " + i);
+//     } else{
+//         console.log("Sekunder kvar: " + i);
+//     }
+// }
+// console.log("Liftoff!");
+
+// const cart = ["Mjölk", "Godis", "Bröd", "Godis", "Äpple"]
+
+// for (const item of cart){
+//     if(item === "Godis"){
+//        console.log("Onödig vara, köp inte!");
+//     } else{
+//         console.log("Köp: " + item);
+
+//     }
+// }
+
+// const valkommen = (banb, titel = "Medlem") =>  {
+//     return `Välkommen ${banb} ${titel}`
+// }
+
+// console.log(valkommen("Leo", "Admin"));
+
+// const provPoang = [18, 22, 15, 28, 20];
+
+// const rakenaMedel = (poangArr) =>{
+//     let sum = 0
+//     for(let i = 0; i < poangArr.length; i++){
+//         sum += poangArr[i]
+//     }
+//     return sum / poangArr.length
+// }
+
+// console.log(rakenaMedel(provPoang));
+
+// const rakenaMedel = (arr) => {
+//     let sum = 0
+//     for(const p of arr){
+//         sum += p
+//     }
+//     return sum / arr.length
+// }
+
+// console.log(rakenaMedel(provPoang));
+
+// const kunder = [
+//   { namn: "Mia", arVip: true, kopSumma: 1200 },
+//   { namn: "Sam", arVip: false, kopSumma: 450 },
+//   { namn: "Robin", arVip: true, kopSumma: 800 }
+// ];
+
+// const getVipBonus = (arr) => {
+//     const result = []
+//     for(const k of arr){
+//         if(k.arVip){
+//             const rabatt = k.kopSumma * 0.9
+//             result.push({namn: k.namn, rabbatteratPris: rabatt})
+//         }
+//     }
+//     return result
+// }
+
+// const bonusArr = getVipBonus(kunder)
+
+// console.log(bonusArr);
+
+// const versaler = str => str.toUpperCase()
+// const citera = str => `"${str}"`
+
+// const formateraText = (text, callback) => {
+//     return callback(text)
+// }
+
+// console.log(formateraText("hej", versaler));
+// // console.log(formateraText("hej", citera));
+// const tal = [4, 15, 8, 25, 2];
+
+// const talOver10 = tal.filter(n => n < 10)
+// const plus5 = talOver10.map(n => n + 5)
+
+// console.log(plus5);
+
+// const stader = ["Stockholm", "Göteborg", "Malmö"];
+
+// stader.push("uppsala")
+
+// console.log(stader);
+
+// const tvastader = stader.slice(1, 3)
+
+// console.log(tvastader);
+
+// const temp = [12, 18, 25, 8, 30, 15];
+
+// const tempOver15 = temp
+// .filter(t => t > 15)
+// .map(t => t * 2)
+
+// console.log(tempOver15);
+
+// const kund = {
+//   namn: "Erik",
+//   bestallningar: [
+//     {
+//       artiklar: [
+//         { titel: "Skärm", pris: 3000 },
+//         { titel: "Mus", pris: 500 }
+//       ]
+//     }
+//   ]
+// };
+
+// const musPris = kund.bestallningar[0].artiklar[1].pris
+// console.log(musPris);
+
+// const kundArtiklar = kund.bestallningar[0].artiklar
+
+// let sum = 0
+// for(const p of kundArtiklar){
+//     sum += p.pris
+// }
+
+// console.log(sum);
+
+// const foretag = [
+//   {
+//     avdelningar: [
+//       {
+//         anstallda: [
+//           { namn: "Anna", roll: "Utvecklare" },
+//           { namn: "htrnna", roll: "Utvecklare" },
+//           { namn: "Philip", roll: "Utvecklare" },
+//           { namn: "Aasfsfa", roll: "Utvecklare" },
+//           { namn: "sfaf", roll: "Utvecklare" }
+//         ]
+//       }
+//     ]
+//   }
+// ];
+
+// const annasRoll = foretag[0].avdelningar[0].anstallda[0].roll
+
+// console.log(annasRoll);
+
+// const anstallda = foretag[0].avdelningar[0].anstallda
+
+// const anstalldaNamn = (anstalldaArr) => {
+//     const persons = []
+//     for (const a of anstalldaArr){
+//         persons.push(a.namn)
+//     }
+//     return persons
+// }
+
+// const person = anstalldaNamn(anstallda)
+
+// console.log(person);
+
+// const soundifyApp = {
+//   artister: [
+//     {
+//       namn: "Luna",
+//       album: [
+//         {
+//           titel: "Midnight Sessions",
+//           latar: [
+//             { nr: 1, titel: "Night Walk", sekunder: 210 },
+//             { nr: 2, titel: "Starlight", sekunder: 195 }
+//           ]
+//         }
+//       ]
+//     }
+//   ]
+// };
+
+// const secondsStarlight = soundifyApp.artister[0].album[0].latar[1].sekunder
+
+// console.log(secondsStarlight);
+
+// const latar = soundifyApp.artister[0].album[0].latar
+
+// latar.push({nr: 3, titel: "Lille Lenny", sekunder: 401})
+
+// console.log(latar);
+
+// const totalPlaytime = (latar) => {
+//     let sumSec = 0
+//     for(const l of latar){
+//         sumSec += l.sekunder
+//     }
+//     // for(let i = 0; i < latar.length; i++){
+//     //     sumSec += latar[i].sekunder
+//     // }
+
+//     return sumSec
+// }
+
+// const playtime = totalPlaytime(latar)
+
+// console.log(playtime);
+
+// const soundifyApp = {
+//   artister: [
+//     {
+//       namn: "Luna",
+//       album: [
+//         {
+//           titel: "Midnight Sessions",
+//           latar: [
+//             { nr: 1, titel: "Night Walk", sekunder: 210 },
+//             { nr: 2, titel: "Starlight", sekunder: 195 }
+//           ]
+//         }
+//       ]
+//     },
+//     {
+//       namn: "Lenny",
+//       album: [
+//         {
+//           titel: "Midnight Sessions",
+//           latar: [
+//             { nr: 1, titel: "Night Walk", sekunder: 210 },
+//             { nr: 2, titel: "Starlight", sekunder: 195 }
+//           ]
+//         }
+//       ]
+//     },
+//     {
+//       namn: "Tuna",
+//       album: [
+//         {
+//           titel: "Midnight Sessions",
+//           latar: [
+//             { nr: 1, titel: "Night Walk", sekunder: 210 },
+//             { nr: 2, titel: "Starlight", sekunder: 195 }
+//           ]
+//         }
+//       ]
+//     }
+//   ]
+// };
+
+// const artister = soundifyApp.artister
+
+// const sok = (artist) => {
+//     for(const a of artister){
+//         if(a.namn === artist){
+//             return a
+//         }
+//     }
+// }
+
+// const namn = sok("Tuna")
+
+// console.log(namn);
+
+// const parseUserData = (jsonString) => {
+//     try{
+//         JSON.parse(jsonString)
+//     } catch(error){
+//         console.error("Nu blev det fel", error.message);
+//         return null
+//     }finally{
+//        console.log("JSON parsing finished!");
+//     }
+// };
+
+
+// parseUserData('{"username": "alex99"}'); 
+// parseUserData('Invalid JSON'); 
+
+// const divide = (a, b) => {
+//     if(typeof a !== "number" || typeof b !== "number"){
+//         throw new Error("Both arguments must be numbers!")
+//     }
+//     if(b === 0){
+//         throw new Error("Connot divide by zero!")
+//     }
+//     return a / b
+// }
+
+// try{
+//     console.log(divide(7, 2))
+// }catch (err){
+//     console.error(err.message, "Nu blev det tokigt!");
+// }finally{
+//     console.log("Färdigräknat!");
+// }
+
+
 
