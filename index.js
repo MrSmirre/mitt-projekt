@@ -2735,9 +2735,8 @@
 //     }
 // };
 
-
-// parseUserData('{"username": "alex99"}'); 
-// parseUserData('Invalid JSON'); 
+// parseUserData('{"username": "alex99"}');
+// parseUserData('Invalid JSON');
 
 // const divide = (a, b) => {
 //     if(typeof a !== "number" || typeof b !== "number"){
@@ -2757,5 +2756,69 @@
 //     console.log("Färdigräknat!");
 // }
 
+// const calculateTax = price => price * 2
+// calculateTax("100kr")
+
+// const calculateTaxSafe = price => {
+//     if(typeof price !== "number" || Number.isNaN(price) || price <= 0) {
+//         throw new Error ("Invalid price: expected a positive number")
+//     }
+//     return price
+// }
+
+// console.log(calculateTaxSafe(1));const processPayment = (balance, amount) => balance - amount;
+
+// const processPayment = (balance, amount) => {
+//     if(typeof balance !== "number" || typeof balance !== "number" || Number.isNaN(amount) || Number.isNaN(balance)){
+//         throw new Error("Det måste vara en siffra!")
+//     }
+//     if(amount < 0){
+//         throw new Error ("Du kan inte plocka ut 0")
+//     }
+//     if(balance < amount){
+//         throw new Error ("Du kan inte ta ut mer än vad du har!")
+//     }
+//     return balance - amount
+// }
+
+// // console.log(processPayment(500, -100)); // Increases balance!
+// // console.log(processPayment(500, 900)); // Overdraft!
+// // console.log();
+
+// try{
+//     processPayment("500", null)
+// }catch(err){
+//     console.error("Nu blev det fel! ", err.message);
+    
+// }finally{
+ 
+//     console.log("Done!");
+// }
+
+// console.log("HEjhJEH");
+
+const users = [
+  { id: 1, name: "Anna", age: 25, isActive: true },
+  { id: 2, name: "Erik", age: 30, isActive: false },
+  { id: 3, name: "Sara", age: 35, isActive: true },
+  { id: 4, name: "Johan", age: 40, isActive: false },
+  { id: 5, name: "Emma", age: 20, isActive: true },
+  { id: 6, name: "Adam", age: 50, isActive: false }
+];
+
+const getAverageActiveAge = (users) => {
+  if(!Array.isArray(users)) return 0
+    let sum = 0;
+    let activeCount = 0
+
+  for (const u of users) {
+    if (u?.isActive === true && typeof u?.age === "number") {
+      sum += u.age;
+      activeCount++
+    }
+  }
+  return activeCount === 0 ? 0 : sum / activeCount
+};
 
 
+console.log(getAverageActiveAge(users));
