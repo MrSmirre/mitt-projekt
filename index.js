@@ -2863,18 +2863,16 @@
 
 // console.log(getItemFunc);
 
-
 // const valkommen = (namn, titel = "Medlem") => {
 //   return `Väkommen ${namn} ${titel}`
 // }
 
 // console.log(valkommen("Viktor"));
 
-
 // const provPoang = [18, 22, 15, 28, 20];
 
 // const medelVarde = (poangArr) => {
-//   let tSum = 0 
+//   let tSum = 0
 //   for(let i = 0; i < poangArr.length; i++){
 //     tSum += poangArr[i]
 //   }
@@ -2882,8 +2880,6 @@
 // }
 
 // console.log(medelVarde(provPoang));
-
-
 
 // const kunder = [
 //   { namn: "Mia", arVip: true, kopSumma: 1200 },
@@ -2924,11 +2920,411 @@
 
 // console.log(vipBonus(kunder));
 
+// const versaler = (str => str.toUpperCase())
 
+// const citera = (str => `"${str}"`)
 
+// const formateraText = (text, callback) => {
+//   return callback(text)
+// }
 
+// console.log(formateraText("hej dfsafsgs", versaler));
 
+// const tal = [4, 15, 8, 25, 2];
 
+// const over10Plus5 = tal.filter(n => n > 10).map(n => n * 2)
 
+// console.log(over10Plus5);
 
+// const stader = ["Stockholm", "Göteborg", "Malmö"];
+// stader.push("Uppdsala")
+
+// console.log(stader);
+
+// const tvaStader = stader.slice(0, 2)
+
+// console.log(tvaStader);
+
+// const temp = [12, 18, 25, 8, 30, 15];
+
+// const filterTemp = temp.filter(n => n > 15).map(n => n * 2)
+
+// console.log(temp);
+// console.log(filterTemp);
+
+// const kund = {
+//   namn: "Erik",
+//   bestallningar: [
+//     {
+//       artiklar: [
+//         { titel: "Skärm", pris: 3000 },
+//         { titel: "Mus", pris: 500 }
+//       ]
+//     }
+//   ]
+// };
+
+// const mus = kund.bestallningar[0].artiklar[1].pris
+// console.log(mus);
+
+// const totalPrice = kund.bestallningar[0].artiklar
+
+// const totalPriceItem = (artiklar) => {
+//   const tSum = []
+//   for(const a of artiklar){
+//     const nSum = a.pris * 2
+//     tSum.push({titel: a.titel, Nypris: nSum})
+//   }
+//   return tSum
+// }
+
+// console.log(totalPriceItem(totalPrice));
+// const foretag = [
+//   {
+//     avdelningar: [
+//       {
+//         anstallda: [
+//           { namn: "Anna", roll: "Utvecklare" },
+//           { namn: "xcb", roll: "Utvecklare" },
+//           { namn: "Anfzzcvna", roll: "Utvecklare" },
+//           { namn: "Anhafhna", roll: "Utvecklare" },
+//           { namn: "Anfhfdadfhna", roll: "Utvecklare" },
+//           { namn: "Anfdhdfhdna", roll: "Utvecklare" },
+//           { namn: "Anngshfda", roll: "Utvecklare" },
+//         ]
+//       }
+//     ]
+//   }
+// ];
+
+// const annaSokvag = foretag[0].avdelningar[0].anstallda[0].namn
+// console.log(annaSokvag);
+
+// const returnAnstallda = foretag[0].avdelningar[0].anstallda
+
+// const anstallldaNamn = (anstalldaArr) => {
+//   let total = []
+//   for(const a of anstalldaArr){
+//     total.push(a.namn)
+//   }
+//   return total
+// }
+
+// console.log(anstallldaNamn(returnAnstallda));
+
+// const soundifyApp = {
+//   artister: [
+//     {
+//       namn: "Luna",
+//       album: [
+//         {
+//           titel: "Midnight Sessions",
+//           latar: [
+//             { nr: 1, titel: "Night Walk", sekunder: 210 },
+//             { nr: 2, titel: "Starlight", sekunder: 195 }
+//           ]
+//         }
+//       ]
+//     }
+//   ]
+// };
+
+// const latar = soundifyApp.artister[0].album[0].latar
+
+// latar.push({ nr: 4, titel: "Sasaft", sekunder: 123 })
+
+// console.log(latar);
+
+// soundifyApp.artister[0].album[0].latar.push({ nr: 3, titel: "Sfasft", sekunder: 1324 })
+
+// const starlightSek = soundifyApp.artister[0].album[0].latar[1].sekunder
+
+// console.log(starlightSek);
+
+// const totPlaytime = (latArr) => {
+//   let tSum = 0
+//   // for(const s of latArr){
+//   //   tSum += s.sekunder
+//   // }
+//   for(let i = 0; i < latArr.length; i++){
+//     tSum += latArr[i].sekunder
+//   }
+//   return tSum
+// }
+
+// console.log(totPlaytime(latar));
+
+// const artister = soundifyApp.artister
+
+// const sok = (artistNamn, artister) => {
+//   for(const artist of artister){
+//     if(artist.namn === artistNamn){
+//       return artist.album
+//     }
+//   }
+// }
+
+// console.log(sok("Luna", artister));
+
+// const parseUserData = (jsonString) => {
+//   try{
+//     return JSON.parse(jsonString)
+//   }catch(err){
+//     console.error("Nu ble d fel", err.message);
+//     return null
+//   }finally{
+//     console.log("Json parsing färdig!");
+//   }
+// };
+
+// // Test calls:
+// console.log(parseUserData('{"username": "alex99", "Liten":  "pojk"}')); // Returns object
+// parseUserData('Invalid JSON'); // Returns null
+
+// const divide = (a, b) => {
+//   if(typeof a !== "number" || typeof b !== "number"){
+//     throw new Error("Måste vara en siffra")
+//   }
+//   if(b === 0){
+//     throw new Error("Man kan inte dela me noll")
+//   }
+//   return a / b
+// }
+
+// try{
+//   console.log(divide(10, 0))
+// }catch(err){
+//   console.error(`[${err.name}] ${err.message}`);
+// }finally{
+//   console.log("Färdigdelat!");
+// }
+
+// const processPayment = (balance, amount) => {
+//   if(typeof balance !== "number" || typeof amount !== "number" ||
+//   Number.isNaN(balance) || Number.isNaN(amount)){
+//     throw new TypeError("Det måste vara en siffra")
+//   }
+//   if(amount <= 0){
+//     throw new Error("Du kan inte plocka ut noll eller mindre")
+//   }
+//   if(amount > balance){
+//     throw new Error("Du kan inte plocka ut mer än vad du har pojk")
+//   }
+//   return balance - amount
+// }
+
+// Dangerous calls that must be blocked:
+// console.log(processPayment(500, 100)); // Increases balance!
+// console.log(processPayment(500, 900)); // Overdraft!
+// console.log(processPayment("500", null)); // Wrong types!
+
+// const getAverageActiveAge = (users) => {
+//   let sum = 0;
+//   for (const u of users) {
+//     if (u.isActive = true) {
+//       sum += u.age;
+//     }
+//   }
+//   return sum / users.length;
+// };
+
+// const users = [
+//   { id: 1, name: "Anna", age: 25, isActive: true },
+//   { id: 2, name: "Erik", age: 30, isActive: false },
+//   { id: 3, name: "Sara", age: 35, isActive: true },
+//   { id: 4, name: "Johan", age: 40, isActive: false },
+//   { id: 5, name: "Emma", age: 20, isActive: true },
+//   { id: 6, name: "Adam", age: 50, isActive: false }
+// ];
+
+// const getAverageActiveAge = (users) =>{
+//   if(!Array.isArray(users)) return 0
+//   let sum = 0;
+//   let isActive = 0
+
+//   for (const u of users) {
+//     if (u?.isActive === true && typeof u.age === "number") {
+//       sum += u.age;
+//       isActive++
+//     }
+//   }
+//   return isActive === 0 ? 0 : sum / isActive
+// }
+
+// console.log(getAverageActiveAge(users));
+
+// console.log("1. order coffee");
+
+// setTimeout(() => {
+//   console.log("3. Coffee is ready!");
+// }, 5000)
+
+// console.log("2. Read newspaper while waiting");
+
+// const saveBtn = document.querySelector("#viktors-btn");
+// const statusText = document.querySelector("#status");
+
+// saveBtn.addEventListener("click", () => {
+//   statusText.textContent = "Saved! ✅";
+
+//   // Hide message after 3 seconds
+//   setTimeout(() => {
+//     statusText.textContent = "";
+//   }, 3000);
+// });
+
+// const products = [
+//   { namn: "Datorstol", pris: 10 },
+//   { namn: "Lampa", pris: 10 },
+//   { namn: "Lampa", pris: 199 },
+//   { namn: "Kebabrulle", pris: 800 },
+//   { namn: "Strumpor", pris: 1 },
+//   { namn: "Liten staty", pris: 266 },
+//   { namn: "Bannizz", pris: 49214710 },
+// ];
+
+// console.log("Letar efter billiga priser.....");
+
+// setTimeout(() => {
+//   billigaProdukter = products.filter((p) => p.pris < 400);
+//   for (const p of billigaProdukter) {
+//     console.log(p);
+//   }
+// }, 2000);
+
+// // Step 1: We receive a Promise object
+// const coffeePromise = orderCoffee("Latte");
+
+// // Step 2: Attach .then() for success
+// coffeePromise
+//   .then((coffee) => {
+//     // Runs ONLY when resolve() is called
+//     console.log("Enjoy your:", coffee.item);
+//   })
+//   // Step 3: Attach .catch() for failure
+//   .catch((error) => {
+//     // Runs ONLY when reject() is called
+//     console.error("Sorry:", error.message);
+//   });
+
+// const users = [
+//   { id: 1, name: "Anna" },
+//   { id: 2, name: "Erik" },
+//   { id: 3, name: "Sara" }
+// ];
+
+// const badges = {
+//   Anna: ["Gold", "Silver"],
+//   Erik: ["Bronze"],
+//   Sara: ["Gold", "Platinum"]
+// };
+
+// const getUser = (userId) => {
+//   return new Promise((resolve, reject) => {
+//     setTimeout(() => {
+//       const user = users.find(user => user.id === userId);
+
+//       if (user) {
+//         resolve(user);
+//       } else {
+//         reject(new Error("User not found"));
+//       }
+//     }, 1000);
+//   });
+// };
+
+// const getBadges = (name) => {
+//   return new Promise((resolve, reject) => {
+//     setTimeout(() => {
+//       if (badges[name]) {
+//         resolve(badges[name]);
+//       } else {
+//         reject(new Error("Badges not found"));
+//       }
+//     }, 1000);
+//   });
+// };
+
+// const showProfile = async (userId) => {
+//   try{
+//     const user = await getUser(userId)
+//     const badges = await getBadges(user.name)
+//     console.log(badges);
+//   }catch(error){
+//     console.error("Failed:", error.message);
+//   }
+// };
+
+// const enMiljon = () => {
+//   return new Promise((resolve) => {
+//     setTimeout(() => {
+//       resolve("Klar")
+//     }, 2000);
+//   })
+// }
+
+// console.log(enMiljon().then(res => console.log(res)))
+const kunder = [
+  { id: 1, name: "Anna", email: "anna@test.se" },
+  { id: 2, name: "Erik", email: "erik@test.se" },
+  { id: 3, name: "Sara", email: "sara@test.se" }
+];
+
+const items = [
+  { id: 101, name: "Tangentbord", price: 799, stock: 5 },
+  { id: 102, name: "Mus", price: 399, stock: 10 },
+  { id: 103, name: "Skärm", price: 2499, stock: 3 },
+  { id: 104, name: "Hörlurar", price: 599, stock: 0 },
+  { id: 105, name: "Laptop", price: 8999, stock: 2 },
+  { id: 106, name: "Webbkamera", price: 499, stock: 0 }
+];
+
+const verifyCustomer = (id) => {
+  return new Promise((resolve, reject) => {
+    for (const kund of kunder) {
+      if (kund.id === id) {
+        return resolve(kund);
+      }
+    }
+    reject(new Error("Kunden hittades inte"));
+  });
+};
+
+const checkStock = (items) => {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      const inStock = [];
+      for (const i of items) {
+        if (i.stock > 0) {
+          inStock.push(i);
+        }
+      }
+      inStock.length > 0
+        ? resolve(inStock)
+        : reject(new Error("Det finns inge stock"));
+    }, 800);
+  });
+};
+
+const processPayment = (total) => {
+  if (total > 5080) {
+    throw new Error("Inga pengar kvar");
+  }
+};
+
+const placeOrder = async (items, id) => {
+  try {
+    const allPromise = await Promise.all([verifyCustomer(id), checkStock(items)]);
+    let sum = 0
+    for(const i of allPromise[1]){
+      sum += i.price
+    }
+    processPayment(sum)
+    console.log(allPromise, sum)
+  } catch (err) {
+    console.error("Nu ble d fel", err.message);
+  }
+};
+
+placeOrder([items[0], items[1]], 1)
 
