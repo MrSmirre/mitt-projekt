@@ -2789,36 +2789,146 @@
 //     processPayment("500", null)
 // }catch(err){
 //     console.error("Nu blev det fel! ", err.message);
-    
+
 // }finally{
- 
+
 //     console.log("Done!");
 // }
 
 // console.log("HEjhJEH");
 
-const users = [
-  { id: 1, name: "Anna", age: 25, isActive: true },
-  { id: 2, name: "Erik", age: 30, isActive: false },
-  { id: 3, name: "Sara", age: 35, isActive: true },
-  { id: 4, name: "Johan", age: 40, isActive: false },
-  { id: 5, name: "Emma", age: 20, isActive: true },
-  { id: 6, name: "Adam", age: 50, isActive: false }
-];
+// const users = [
+//   { id: 1, name: "Anna", age: 25, isActive: true },
+//   { id: 2, name: "Erik", age: 30, isActive: false },
+//   { id: 3, name: "Sara", age: 35, isActive: true },
+//   { id: 4, name: "Johan", age: 40, isActive: false },
+//   { id: 5, name: "Emma", age: 20, isActive: true },
+//   { id: 6, name: "Adam", age: 50, isActive: false }
+// ];
 
-const getAverageActiveAge = (users) => {
-  if(!Array.isArray(users)) return 0
-    let sum = 0;
-    let activeCount = 0
+// const getAverageActiveAge = (users) => {
+//   if(!Array.isArray(users)) return 0
+//     let sum = 0;
+//     let activeCount = 0
 
-  for (const u of users) {
-    if (u?.isActive === true && typeof u?.age === "number") {
-      sum += u.age;
-      activeCount++
-    }
-  }
-  return activeCount === 0 ? 0 : sum / activeCount
-};
+//   for (const u of users) {
+//     if (u?.isActive === true && typeof u?.age === "number") {
+//       sum += u.age;
+//       activeCount++
+//     }
+//   }
+//   return activeCount === 0 ? 0 : sum / activeCount
+// };
+
+// console.log(getAverageActiveAge(users));
+
+// const night = "Morgon";
+
+// switch (night) {
+//   case "kväll":
+//     console.log("Gå o lägg dig!");
+//     break;
+//   case "Morgon":
+//     console.log("Upp o hoppa");
+//     break;
+//   default:
+//     console.log("Kolla klockan");
+// }
+
+// for(let i = 5; i > 0; i--){
+//   if(i === 3){
+//     console.log("Halvvägs där! " + i);
+//   }else{
+//     console.log("Sekunder kvar: " + i);
+//   }
+// }
+// console.log("Liftoff!");
+
+// const cart = ["Mjölk", "Godis", "Bröd", "Godis", "Äpple"];
+
+// const getItemOfCart = (cartArr) => {
+//   for(const item of cartArr){
+//     if(item === "Godis"){
+//       console.log("Köp inte, onödig vara! " + item);
+//     } else {
+//       console.log("Köp: " + item);
+//     }
+//   }
+//   return "Inköpslistan klar!"
+// }
+
+// cart.push("Kebabrulle", "Liten brödbit")
+
+// const getItemFunc = getItemOfCart(cart)
+
+// console.log(getItemFunc);
 
 
-console.log(getAverageActiveAge(users));
+// const valkommen = (namn, titel = "Medlem") => {
+//   return `Väkommen ${namn} ${titel}`
+// }
+
+// console.log(valkommen("Viktor"));
+
+
+// const provPoang = [18, 22, 15, 28, 20];
+
+// const medelVarde = (poangArr) => {
+//   let tSum = 0 
+//   for(let i = 0; i < poangArr.length; i++){
+//     tSum += poangArr[i]
+//   }
+//   return tSum / poangArr.length
+// }
+
+// console.log(medelVarde(provPoang));
+
+
+
+// const kunder = [
+//   { namn: "Mia", arVip: true, kopSumma: 1200 },
+//   { namn: "Sam", arVip: false, kopSumma: 450 },
+//   { namn: "Robin", arVip: true, kopSumma: 8030 },
+//   { namn: "Mdsada", arVip: true, kopSumma: 1200 },
+//   { namn: "Ssadm", arVip: false, kopSumma: 450 },
+//   { namn: "Rosadfbin", arVip: true, kopSumma: 1800 },
+//   { namn: "Mfasfia", arVip: true, kopSumma: 1200 },
+//   { namn: "Saasfm", arVip: false, kopSumma: 450 },
+//   { namn: "Roxczfbin", arVip: true, kopSumma: 82100 },
+//   { namn: "Miva", arVip: true, kopSumma: 1200 },
+//   { namn: "Sadvsam", arVip: false, kopSumma: 430 },
+//   { namn: "Robwein", arVip: true, kopSumma: 8300 }
+// ];
+
+// const vipBonus = (kunder) => {
+//   const result = []
+//   for(const k of kunder){
+//     if(k.arVip){
+//       const rabatt = k.kopSumma * 0.9
+//       result.push({namn: k.namn, Nypris: rabatt})
+//     }
+//   }
+//   return result
+// }
+
+// const vipBonus = (kundArr) => {
+//   const result = []
+//   for(let i = 0; i < kundArr.length; i++){
+//     if(kundArr[i].arVip){
+//       const rabatt = kundArr[i].kopSumma * 0.9
+//       result.push({namn: kundArr[i].namn, Nypris: rabatt})
+//     }
+//   }
+//   return result
+// }
+
+// console.log(vipBonus(kunder));
+
+
+
+
+
+
+
+
+
