@@ -3264,67 +3264,119 @@
 // }
 
 // console.log(enMiljon().then(res => console.log(res)))
-const kunder = [
-  { id: 1, name: "Anna", email: "anna@test.se" },
-  { id: 2, name: "Erik", email: "erik@test.se" },
-  { id: 3, name: "Sara", email: "sara@test.se" }
-];
+// const kunder = [
 
-const items = [
-  { id: 101, name: "Tangentbord", price: 799, stock: 5 },
-  { id: 102, name: "Mus", price: 399, stock: 10 },
-  { id: 103, name: "Skärm", price: 2499, stock: 3 },
-  { id: 104, name: "Hörlurar", price: 599, stock: 0 },
-  { id: 105, name: "Laptop", price: 8999, stock: 2 },
-  { id: 106, name: "Webbkamera", price: 499, stock: 0 }
-];
+//   { id: 1, name: "Anna", email: "anna@test.se" },
+//   { id: 2, name: "Erik", email: "erik@test.se" },
+//   { id: 3, name: "Sara", email: "sara@test.se" },
+// ];
 
-const verifyCustomer = (id) => {
-  return new Promise((resolve, reject) => {
-    for (const kund of kunder) {
-      if (kund.id === id) {
-        return resolve(kund);
-      }
-    }
-    reject(new Error("Kunden hittades inte"));
-  });
-};
+// const items = [
+//   { id: 101, name: "Tangentbord", price: 799, stock: 5 },
+//   { id: 102, name: "Mus", price: 399, stock: 10 },
+//   { id: 103, name: "Skärm", price: 2499, stock: 3 },
+//   { id: 104, name: "Hörlurar", price: 599, stock: 0 },
+//   { id: 105, name: "Laptop", price: 8999, stock: 2 },
+//   { id: 106, name: "Webbkamera", price: 499, stock: 0 },
+// ];
 
-const checkStock = (items) => {
-  return new Promise((resolve, reject) => {
-    setTimeout(() => {
-      const inStock = [];
-      for (const i of items) {
-        if (i.stock > 0) {
-          inStock.push(i);
-        }
-      }
-      inStock.length > 0
-        ? resolve(inStock)
-        : reject(new Error("Det finns inge stock"));
-    }, 800);
-  });
-};
+// const verifyCustomer = (id) => {
+//   return new Promise((resolve, reject) => {
+//     for (const kund of kunder) {
+//       if (kund.id === id) {
+//         return resolve(kund);
+//       }
+//     }
+//     reject(new Error("Kunden hittades inte"));
+//   });
+// };
 
-const processPayment = (total) => {
-  if (total > 5080) {
-    throw new Error("Inga pengar kvar");
-  }
-};
+// const checkStock = (items) => {
+//   return new Promise((resolve, reject) => {
+//     setTimeout(() => {
+//       const inStock = [];
+//       for (const i of items) {
+//         if (i.stock > 0) {
+//           inStock.push(i);
+//         }
+//       }
+//       inStock.length > 0
+//         ? resolve(inStock)
+//         : reject(new Error("Det finns inge stock"));
+//     }, 800);
+//   });
+// };
 
-const placeOrder = async (items, id) => {
-  try {
-    const allPromise = await Promise.all([verifyCustomer(id), checkStock(items)]);
-    let sum = 0
-    for(const i of allPromise[1]){
-      sum += i.price
-    }
-    processPayment(sum)
-    console.log(allPromise, sum)
-  } catch (err) {
-    console.error("Nu ble d fel", err.message);
-  }
-};
+// const processPayment = (total) => {
+//   if (total > 5080) {
+//     throw new Error("Inga pengar kvar");
+//   }
+// };
 
-placeOrder([items[0], items[1]], 1)
+// const placeOrder = async (items, id) => {
+//   try {
+//     const allPromise = await Promise.all([
+//       verifyCustomer(id),
+//       checkStock(items),
+//     ]);
+//     let sum = 0;
+//     for (const i of allPromise[1]) {
+//       sum += i.price;
+//     }
+//     processPayment(sum);
+//     console.log(allPromise, sum);
+//   } catch (err) {
+//     console.error("Nu ble d fel", err.message);
+//   }
+// };
+
+// placeOrder([items[0], items[1]], 1);
+
+// const products = [
+//   { name: "Coffee", price: 45 },
+//   { name: "Headphones", price: 499 },
+//   { name: "Notebook", price: 10 },
+// ];
+
+// for (const p of products) {
+//   console.log(p.name, p.price);
+// }
+
+// const cheapProducts = (products) => {
+//   const tP = []
+//   products.filter( p => p.price > 40).forEach(p => {
+//     tP.push({name: p.name, price: p.price * 2})
+//   })
+//   return tP
+// }
+
+// const splitProducts = (productArr) => {
+//   let cheap = []
+//   const expensive = []
+//   productArr.forEach(p => {
+//     if(p.price < 100){
+//       cheap.push({name: p.name, price: p.price * 2})
+//     } else {
+//       expensive.push({name: p.name, price: p.price})
+//     }
+//   });
+//   return [cheap, expensive]
+// }
+
+// const parsedProducts = splitProducts(products)
+
+// const [cheap, expensive] = parsedProducts
+
+// console.log(cheap);
+// console.log(expensive);
+
+// const showProfile = async (userId) => {
+//  try{
+//   const users = await getUser(userId)
+//   const badges = await getBadges(user.name)
+//       console.log("Badges:", badges);
+//   }catch(err){
+//       console.error("Failed:", error.message);
+//   }
+// }
 
