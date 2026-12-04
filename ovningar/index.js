@@ -3380,3 +3380,382 @@
 //   }
 // }
 
+// const products = [
+//   { name: "Coffee", price: 45 },
+//   { name: "Headphones", price: 499 },
+//   { name: "Notebook", price: 30 }
+// ];
+
+// const cheapProducts = (productsArr) => {
+//     let cheapArr = []
+//     setTimeout(() => {
+//         productsArr.filter( p => p.price > 100).forEach( p =>{
+//             cheapArr.push({name: p.name})
+//         })
+//         console.log(cheapArr);
+//     }, 2000)
+// }
+
+// cheapProducts(products)
+
+// const coffeePromise = new Promise((resolve, reject) => {
+//     resolve({ id: 101, item: "Espresso"
+
+//     })
+//     reject(new Error("Out of beans"))
+// })
+
+// const mockData = [
+//   { id: 101, item: "Espresso", price: 30, inStock: true },
+//   { id: 102, item: "Cappuccino", price: 45, inStock: true },
+//   { id: 103, item: "Latte", price: 40, inStock: true },
+//   { id: 104, item: "Americano", price: 35, inStock: false },
+//   { id: 105, item: "Mocha", price: 50, inStock: true }
+// ];
+
+// const coffeePromise = new Promise((resolve, reject) => {
+//   const coffee = mockData.find(coffee => coffee.id === 104);
+
+//   if (coffee && coffee.inStock) {
+//     resolve(coffee);
+//   } else {
+//     reject(new Error("Out of beans"));
+//   }
+// });
+
+// coffeePromise
+//   .then(data => console.log(data))
+//   .catch(error => console.log(error.message));
+
+// const showProfile = async (userId) => {
+//     try{
+//         const user = await getUser(userId)
+//     const badges = await getBadges(user.name)
+//       console.log("Badges:", badges);
+//     }catch(err){
+//       console.error("Failed:", err.message);
+//     }
+// };
+
+// const customers = [
+//     { id: 1, name: "Joar" },
+//     { id: 2, name: "Anna" },
+//     { id: 3, name: "Erik" }
+// ];
+
+// const products = [
+//     { id: 101, name: "Coffee", price: 49, inStock: true },
+//     { id: 102, name: "Tea", price: 39, inStock: false },
+//     { id: 103, name: "Chocolate", price: 29, inStock: true },
+//     { id: 104, name: "Coffee Machine", price: 899, inStock: true },
+//     { id: 105, name: "Coffee Mug", price: 99, inStock: true }
+// ];
+
+// const verifyCostumer = id => new Promise((resolve, reject) => {
+//     const customer = customers.find(c => c.id === id);
+
+//     if (!customer) return reject(new Error("Id finns inte"))
+//     resolve(customer)
+// })
+
+// const checkStock = items => new Promise((resolve, reject) => {
+//     setTimeout(() => {
+//         const inStock = items.filter(i => i.inStock)
+//         if(inStock.length === 0) return reject(new Error("Där är inga produkter i lager"))
+//         resolve(inStock)
+//     }, 800);
+// })
+
+// const checkProduct = items => new Promise((resolve, reject) => {
+//     setTimeout(() => {
+//         const exists = items.every(i =>
+//             products.some(p => p.id === i.id)
+//         )
+
+//         if (!exists) return reject(new Error("Produkten finns inte"))
+//         resolve(exists)
+//     }, 1000);
+// })
+
+// const processPayment = total => new Promise((resolve, reject) => {
+//     setTimeout(() => {
+//         if(total > 500)return reject(new Error("Summan överstiger totalen"))
+//         resolve({ receiptId: "20195832", paid: total})
+//     }, 500)
+// })
+
+// const placeOrder = async (id, productID) => {
+//     try{
+//         const [customer, validItems, ] = await Promise.all([
+//             verifyCostumer(id),
+//             checkStock(productID),
+//             checkProduct(productID)
+//         ])
+
+//         const total = validItems.reduce((sum, item) => sum + item.price, 0)
+//         const receipt = await processPayment(total)
+//         return ({ customer: customer.name, receipt })
+
+//     }catch(err){
+//         console.error("Beställningen blev fel ", err.message);
+//         return null
+//     } finally{
+//         console.log("Beställning klar");
+//     }
+// }
+
+// placeOrder(1, products[101]);
+
+// const showProfile = async (userId) => {
+//     try{
+//         const user = await getUser(userId)
+//         const badges = await getBadges(user.name)
+//         console.log("Badges: " + badges);
+//     }catch(err){
+//         console.error("Failed " + err.message);
+//     }
+// }
+
+// const list = [
+//   { name: "Liam", score: 72, passed: true },
+//   { name: "Maya", score: 95, passed: true },
+//   { name: "Noah", score: 99, passed: false },
+//   { name: "Ella", score: 88, passed: true }
+// ]
+// // -> ["1. Maya (95p)", "2. Ella (88p)"]
+// // Solve the interview problem using an arrow function:
+// const getLeaderboard = (students, limit) => {
+//   const passedStudents = students.filter(s => s.passed)
+//   passedStudents.sort((a, b) => a.score - b.score)
+//   console.log(passedStudents)
+//   const topStudents = passedStudents.slice(0, 2)
+//   return topStudents
+// }
+
+// console.log(getLeaderboard(list, 2))
+
+// RÄTTNINGSPROMPT:
+// Rätta mina svar på JavaScript omgång 6 med delpoäng
+// (max 20). Förklara mina syntaxfel och logiska fel.
+// Ge korta, direkta svar utan beröm.
+// Uppdatera min kunskapsbedömning och självständighet.
+// Skapa nästa anpassade omgång i samma VS Code-format.
+// Fortsätt täcka samtliga uppladdade källfiler.
+
+// ==========================================
+// FRÅGA 1 – Uppdatera eller skapa objekt (5p)
+// ==========================================
+
+// const cart = [
+//   { name: "Apple", quantity: 3 },
+//   { name: "Banana", quantity: 5 },
+//   { name: "Litet bröd", quantity: 4 }
+// ];
+
+// Skriv en arrow-funktion addProduct som:
+// 1. Tar emot cart och item.
+// 2. Skapar existing med värdet null.
+// 3. Letar efter en produkt med samma namn.
+// 4. Summerar quantity om produkten finns.
+// 5. Annars lägger till ett nytt produktobjekt.
+// 6. Returnerar arrayen.
+
+// DITT SVAR:
+
+// const addProduct = (cart, item) => {
+//   let existing = null;
+//   const updatedCart = []
+//   for (const product of cart) {
+//     updatedCart.push(product)
+//     if(product.name === item.name){
+//         product.quantity += item.quantity
+//         existing = true
+//     }
+//   }
+//   if(!existing){
+//     updatedCart.push(item)
+//   }
+//   return updatedCart;
+// };
+
+// // Testanrop:
+// console.log(addProduct(cart, { name: "Apple", quantity: 111111}));
+
+// console.log(addProduct(cart, { name: "Orange", quantity: 4 }));
+// console.log(cart);
+
+// Förväntat slutresultat:
+// [
+//   { name: "Apple", quantity: 5 },
+//   { name: "Banana", quantity: 5 },
+//   { name: "Orange", quantity: 4 }
+// ]
+
+// ==========================================
+// FRÅGA 2 – Array-metoder och callbacks (4p)
+// ==========================================
+
+// const numbers = [10, 20, 30, 40];
+
+
+// const a = numbers.map(n => n + 5);
+// const b = numbers.filter(n => n >= 25);
+// const c = numbers.map(n => n * 2);
+// console.log(c);
+
+// A. Vad innehåller a?
+// SVAR: 15, 25, 35, 45
+
+// B. Vad innehåller b?
+// SVAR: 30, 40
+
+// C. Vad innehåller c?
+// SVAR: 20, 40, 60, 80
+
+// D. Vilken del av koden nedan är callback-funktionen?
+// numbers.filter(n => n >= 25);
+
+// SVAR: n => n >= 25
+
+// ==========================================
+// FRÅGA 3 – Defensiv programmering (3p)
+// ==========================================
+
+// Skriv en arrow-funktion calculatePrice.
+// Den ska ta emot price och returnera price * 3.
+
+// Kasta ett fel med throw new Error() om:
+// - price inte är ett nummer.
+// - price är NaN.
+// - price är negativt.
+
+// DITT SVAR:
+// const calculatePrice = (price) => {
+//     if(typeof price !== "number"){
+//         throw new Error("price är inte ett nummer")
+//     }
+//     if(Number.isNaN(price)){
+//         throw new Error("price är NaN")
+//     }
+//     if(price < 0){
+//         throw new Error("price är negativt")
+//     }
+//     return price * 3
+// }
+
+// try{
+//     console.log(calculatePrice("fioj"))
+// }catch(err){
+//     console.error(err.message);
+// }finally{
+//     console.log("Done!");
+// }
+
+// Testanrop:
+// calculatePrice(100);   // 300
+// calculatePrice(0);     // 0
+// calculatePrice("50");  // Error
+// calculatePrice(-10);   // Error
+// calculatePrice(NaN);   // Error
+
+// ==========================================
+// FRÅGA 4 – Scope och felsökning (2p)
+// ==========================================
+
+/*
+const values = [10, 20, 30];
+
+for (const n of values) {
+  console.log(n);
+}
+
+console.log(n);
+*/
+
+// A. Vad händer på sista raden?
+// Ange feltypen och förklara varför.
+
+// SVAR: n är utanför loopen och blir undefined
+
+// B. Vad händer när programmet når
+// en breakpoint i DevTools?
+
+// SVAR:    programmet crashar
+
+// ==========================================
+// FRÅGA 5 – While och switch (3p)
+// ==========================================
+
+/*
+let stock = 3;
+
+while (stock > 0) {
+  console.log(stock);
+  stock--;
+}
+*/
+
+// A. Vad skrivs ut?
+
+// SVAR:3 2 1
+
+// B. Vad händer om man tar bort stock--?
+
+// SVAR: den loggar bara 3 för talet fortsätter inte loopa
+
+/*
+const status = "pending";
+
+switch (status) {
+  case "pending":
+    console.log("Väntar");
+    break;
+  case "done":
+    console.log("Klar");
+    break;
+  default:
+    console.log("Okänd");
+}
+*/
+
+// C. Vad skrivs ut?
+
+// SVAR: Väntar
+
+// ==========================================
+// FRÅGA 6 – Shallow copy och deep copy (3p)
+// ==========================================
+
+/*
+const player = {
+  name: "Simon",
+  stats: {
+    points: 10
+  }
+};
+
+const copy = { ...player };
+
+copy.name = "Erik";
+copy.stats.points = 50;
+
+console.log(player.name);
+console.log(player.stats.points);
+*/
+
+// A. Vad skrivs ut på första raden?
+
+// SVAR: Simon
+
+// B. Vad skrivs ut på andra raden?
+
+// SVAR: 50
+
+// C. Hur skapar du copy med structuredClone()
+// så att även det nästlade objektet kopieras?
+
+// SVAR: const copy = structuredClone(player)
+
+// ==========================================
+// SLUT PÅ FÖRHÖRET
+// ==========================================
