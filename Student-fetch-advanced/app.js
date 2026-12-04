@@ -22,6 +22,8 @@ const fetchUsers = async () => {
 
 	renderUsers(data)
 
+  statusMsg.style.display = "none"
+
   } catch (err) {
     console.error("Fetch failed " + err.message);
     throw err;
