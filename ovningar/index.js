@@ -3597,7 +3597,6 @@
 
 // const numbers = [10, 20, 30, 40];
 
-
 // const a = numbers.map(n => n + 5);
 // const b = numbers.filter(n => n >= 25);
 // const c = numbers.map(n => n * 2);
@@ -3759,3 +3758,76 @@ console.log(player.stats.points);
 // ==========================================
 // SLUT PÅ FÖRHÖRET
 // ==========================================
+
+// const valkommen = (namn, titel = "Medlem") => {
+//   return `Välkommen ${namn} ${titel}`
+// }
+
+// console.log(valkommen("Viktor", "Admin"));
+
+// const kunder = [
+//   { namn: "Mia", arVip: true, kopSumma: 1200 },
+//   { namn: "Sam", arVip: false, kopSumma: 450 },
+//   { namn: "Robin", arVip: true, kopSumma: 800 }
+// ];
+
+// const getVipBonus = (kundArr) => {
+//   const result = []
+//   for(let i = 0; i < kundArr.length; i++){
+//     if(kundArr[i].arVip){
+//       const rabatt = kundArr[i].kopSumma * 0.9
+//       result.push({name: kundArr[i].namn, nyKopSumma: rabatt})
+//     }
+//   }
+//   return result
+// }
+
+// console.log(getVipBonus(kunder));
+
+// const provPoang = [18, 22, 15, 28, 20];
+
+// const rakenaMedel = (poang) => {
+//   const ts = []
+//   for(const p of poang){
+//     ts.push(p)
+//   }
+//   return ts.slice(2,3)
+// }
+
+// console.log(rakenaMedel(provPoang));
+
+// const parseUserData = (jsonString) => {
+//   // Write your try / catch / finally block here
+//   try{
+//     JSON.parse(jsonString)
+//   }catch(err){
+//     console.error("Trasig json"), err.message;
+//     return null
+//   } finally{
+//     console.log("Färdig");
+//   }
+// };
+
+// // Test calls:
+// parseUserData('{"username": "alex99"}'); // Returns object
+// parseUserData('Invalid JSON'); // Returns null
+
+// const divide = (a, b) => {
+//   if(typeof a !== "number" || typeof b !== "number"){
+//     throw new Error("Det måste vara en siffror")
+//   }
+//   if(b === 0){
+//     throw new Error("Cannot divide by zero")
+//   }
+//   return a / b
+// }
+
+// try{
+//   console.log(divide(10, 0))
+// }catch(err){
+//   console.error(`Nu blev det fel [${err.message}]`);
+// }finally{
+//   console.log("Success");
+// }
+
+
