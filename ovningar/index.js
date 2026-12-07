@@ -3830,4 +3830,109 @@ console.log(player.stats.points);
 //   console.log("Success");
 // }
 
+// const showProfile = async (userId) => {
+//   try{
+//     const user = getUser(userId)
+//     const bages = getBadges(user.name)
+//     console.log("Badges:", badges);
+//   }catch(error){
+//     console.error("Failed:", error.message);
+//   }
+// };
+
+// const registerUser = async (userObject) => {
+//   try {
+const response = await fetch("https://api.example.com/register", {
+  method: "POST",
+  header: { "Content-Type": "application/json" },
+  body: JSON.stringify(userObject),
+});
+//     if (!response.ok) {
+//       throw new Error("Din JSON är fel");
+//     }
+//     return await response.json();
+//   } catch (err) {
+//     console.error("Nu blev det fel", err.message);
+//     return null
+//   }
+// };
+
+// Expected JSON response from API:
+// [{ "id": 1, "name": "Sara", "isActive": true }, { "id": 2, "name": "Leo", "isActive": false }]
+
+// const getActiveUsers = async () => {
+//   // 1. Wrap fetch logic in try / catch
+//   try {
+//     // 2. Check response.ok & parse JSON stream
+//     const response = await fetch("https://api.example.com/users")
+
+//     if (!response.ok) {
+//       throw new Error("Din Json är inte ok");
+//     }
+//     const data = await response.json();
+//     return data.filter(u => u.isActive)
+//     // 3. Filter active users (return [] on error)
+//   } catch (error) {
+//     console.error("Nu blev det fel ", error.message);
+//     return []
+//   }
+// };
+
+// const loadTasks = async () => {
+//   try {
+//     const response = await fetch("/data/tasks.json");
+
+//     if (!response.ok) {
+//       throw new Error("Kunde inte fetcha JSON");
+//     }
+//     return await response.json();
+//   } catch (err) {
+//     console.error("Nu blev det fel i GET", err.message);
+//     return [];
+//   }
+// };
+
+// const addTask = async (title) => {
+//   try {
+//     const response = await fetch("https://api.example.com/tasks", {
+//       method: "POST",
+//       header: { "Content-Type": "application/json" },
+//       body: JSON.stringify({ title, completed: false }),
+//     });
+//     if (!response.ok) {
+//       throw new Error("Fel i din JSON");
+//     }
+//     return await response.json();
+//   } catch (err) {
+//     console.error("Nu blev det fel i POST", err.message);
+//     return null;
+//   }
+// };
+
+// const toggleTask = async (taskId, isCompleted) => {
+//   try {
+//     const response = await fetch(`https://api.example.com/tasks/${taskId}`, {
+//       method: "PATCH",
+//       headers: { "Content-Type": "application/json" },
+//       body: JSON.stringify({ completed: isCompleted }),
+//     });
+//     if (!response.ok)
+//       throw new Error(`HTTP ${response.status}: Failed to save task`);
+//     return await response.json();
+//   } catch (err) {
+//     console.error(err.message);
+//     return null;
+//   }
+// };
+
+// const parseBackup = (rawJson) => {
+//   try {
+//     const parsed = JSON.parse(rawJson);
+//     if (!Array.isArray(parsed)) throw new Error("Förväntade JSON array");
+//     return parsed;
+//   } catch (err) {
+//     console.error("Fel backup", err.message);
+//     return [];
+//   }
+// };
 
